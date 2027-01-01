@@ -6,6 +6,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.provider.AlarmClock;
+import android.view.View;
 import android.widget.RemoteViews;
 
 /** 生成小部件 RemoteViews：三块可点击区域 + 天气文案。 */
@@ -45,7 +46,17 @@ final class WidgetRenderer {
             int code = WeatherStore.getCode(context);
             int temp = WeatherStore.getTemp(context);
             views.setTextViewText(R.id.weather_icon, WeatherCode.emoji(code));
-            views.setTextViewText(R.id.weather_temp, String.valueOf(temp));
+            String tempStr = String.valueOf(temp);
+            if (tempStr.length() > 1) {
+                String tens = tempStr.substring(0, tempStr.length() - 1);
+                views.setTextViewText(R.id.weather_temp_tens, tens);
+                views.setTextViewText(R.id.weather_temp_tens_outline, tens);
+                views.setViewVisibility(R.id.weather_temp_tens_box, View.VISIBLE);
+                views.setTextViewText(R.id.weather_temp_ones, tempStr.substring(tempStr.length() - 1));
+            } else {
+                views.setViewVisibility(R.id.weather_temp_tens_box, View.GONE);
+                views.setTextViewText(R.id.weather_temp_ones, tempStr);
+            }
             views.setTextViewText(R.id.weather_desc, WeatherCode.desc(code));
         }
         return views;

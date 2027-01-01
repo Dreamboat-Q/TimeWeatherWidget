@@ -61,23 +61,88 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="end|center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginTop="43dp"
+            android:gravity="end|bottom"
+            android:orientation="horizontal"
+            android:translationY="1dp">
 
             <TextView
                 android:id="@+id/weather_icon"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
+                android:layout_marginEnd="2dp"
                 android:gravity="center"
                 android:includeFontPadding="false"
+                android:translationY="-2dp"
                 android:text="⛅"
                 android:textSize="30sp" />
 
             <TextView
-                android:id="@+id/weather_temp"
+                android:id="@+id/weather_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:includeFontPadding="false"
+                android:shadowColor="#66000000"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:text="天气"
+                android:textColor="#E6FFFFFF"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-75.4dp"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/weather_temp_tens_box"
                 android:layout_width="wrap_content"
                 android:layout_height="52dp"
-                android:layout_marginStart="2dp"
+                android:layout_marginEnd="-2.8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/weather_temp_tens_outline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:shadowColor="#FF000000"
+                    android:shadowDx="0"
+                    android:shadowDy="0"
+                    android:shadowRadius="3"
+                    android:text="8"
+                    android:textColor="#FF000000"
+                    android:textSize="45sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/weather_temp_tens"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:shadowColor="#FF000000"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="3"
+                    android:text="8"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="44sp" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/weather_temp_ones"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
@@ -92,7 +157,7 @@
                 android:id="@+id/weather_deg"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
+                android:layout_marginStart="-2.5dp"
                 android:fontFamily="sans-serif-medium"
                 android:includeFontPadding="false"
                 android:shadowColor="#66000000"
@@ -102,19 +167,5 @@
                 android:textColor="#FFFFFFFF"
                 android:textSize="26sp" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/weather_desc"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="end"
-            android:includeFontPadding="false"
-            android:shadowColor="#66000000"
-            android:shadowDy="1"
-            android:shadowRadius="4"
-            android:text="天气"
-            android:textColor="#E6FFFFFF"
-            android:textSize="15sp" />
     </LinearLayout>
 </LinearLayout>

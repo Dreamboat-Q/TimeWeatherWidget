@@ -1,17 +1,17 @@
 package com.quanye.timeweather;
 
-/** WMO weather code -> 中文描述（1~4 个字）/ emoji 图标 */
+/** WMO weather code -> 中文描述（1~2 个字）/ emoji 图标 */
 final class WeatherCode {
     private WeatherCode() {
     }
 
-    /** 返回 1~4 个汉字，最长 4 个字保证小部件里能完整显示。 */
+    /** 返回 1~2 个汉字，配合底部“图标 + 文字”组合，最长 2 个字保证紧凑。 */
     static String desc(int code) {
         switch (code) {
             case 0:
                 return "晴";
             case 1:
-                return "晴间多云";
+                return "少云";
             case 2:
                 return "多云";
             case 3:
@@ -20,14 +20,14 @@ final class WeatherCode {
             case 48:
                 return "雾";
             case 51:
-                return "小毛毛雨";
+                return "细雨";
             case 53:
-                return "毛毛雨";
+                return "小雨";
             case 55:
-                return "大毛毛雨";
+                return "中雨";
             case 56:
             case 57:
-                return "冻毛毛雨";
+                return "冻雨";
             case 61:
                 return "小雨";
             case 63:
@@ -48,19 +48,19 @@ final class WeatherCode {
             case 80:
                 return "阵雨";
             case 81:
-                return "强阵雨";
+                return "阵雨";
             case 82:
                 return "暴雨";
             case 85:
                 return "阵雪";
             case 86:
-                return "强阵雪";
+                return "阵雪";
             case 95:
-                return "雷阵雨";
+                return "雷雨";
             case 96:
-                return "雷雨冰雹";
+                return "冰雹";
             case 99:
-                return "强雷冰雹";
+                return "冰雹";
             default:
                 return "天气";
         }
