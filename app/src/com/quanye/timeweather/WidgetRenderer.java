@@ -45,7 +45,7 @@ final class WidgetRenderer {
             int code = WeatherStore.getCode(context);
             int temp = WeatherStore.getTemp(context);
             views.setTextViewText(R.id.weather_icon, WeatherCode.emoji(code));
-            views.setTextViewText(R.id.weather_temp, temp + "°");
+            views.setTextViewText(R.id.weather_temp, String.valueOf(temp));
             views.setTextViewText(R.id.weather_desc, WeatherCode.desc(code));
         }
         return views;
