@@ -48,7 +48,7 @@ $env:Path = "$env:JAVA_HOME\bin;" + $env:Path
 
 ## 安装与添加到桌面
 
-1. `adb install -r TimeWeather-* .apk`（去掉空格）；小米可能弹「继续安装」确认。
+1. `adb install -r TimeWeather-1.4.apk`；小米可能弹「继续安装」确认。
 2. 可选：`adb shell pm grant com.quanye.timeweather android.permission.ACCESS_COARSE_LOCATION` 授权粗定位，不授权则按长沙取天气。
 3. 桌面长按空白 → 左下角「添加小部件」→ 全部应用 → 拉到底「安卓小部件」→「时间天气 4×1」。
 4. 首次点小部件会弹「启动应用」确认框，选「始终允许」后三块点击即直达对应 App。
