@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">时间天气 4×1</string>
+    <string name="widget_name">时间天气 4×1</string>
+    <string name="widget_description">一行显示时间、日期和天气：点时间开时钟，点日期开日历，点天气开天气。</string>
+</resources>
