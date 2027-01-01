@@ -8,9 +8,12 @@
 
 标准 Android AppWidget（不是 MAML 主题），纯 Android SDK 手写，无第三方依赖，支持 minSdk 30 / targetSdk 34。
 
-## 为什么做这个
+## 当前布局（v1.5）
 
-小米桌面自带的是 4×2 的 MAML「时钟」小部件，只占 4×1 会留一大块空白。这个 AppWidget 直接按 4×1 设计：去掉了多余左右/上下内边距，时间 58sp + 日期 15sp 上下紧贴，天气区 40/28/16sp 靠右垂直居中，在小米 13 Ultra（1440×3200，density 560）上把 launcher 给的 284px 内容高度填满。
+- 左侧：时间 52sp（从 58sp 略缩，给日期留出约 7dp 的清晰间距），日期 15sp 在时间正下方水平居中，下方贴着内容区底部。
+- 右侧：固定 104dp 宽的天气块，不会被温度位数或文字长短推着跑：上排左边是温度（30sp，左对齐）、右边是天气图标（22sp，不算大）；下面是天气描述，固定 2 个汉字（如「多云」「暴雨」「小雨」「晴天」「少云」），水平居中。
+- 天气区所有 WMO 天气码都映射成 2 个字，不会再出现 1 个字或 4 个字来回换的情况。
+- 界面只用 RemoteViews 允许的控件（`LinearLayout`/`TextView`/`TextClock`）；注意不能用 `<View>` 做占位，HIP（HyperOS 桌面）会报 `InflateException: Unsupported view type`，占位改用空 `TextView` + `layout_weight`。
 
 ## 仓库结构
 
@@ -30,7 +33,7 @@ app/src/com/quanye/timeweather/
   WeatherRepository.java       刷新节流/并发收口
   WeatherFetcher.java          粗定位 + Open-Meteo 当前天气
   WeatherStore.java            天气与位置缓存（SharedPreferences）
-  WeatherCode.java             WMO 天气码 → 中文描述 / emoji
+  WeatherCode.java             WMO 天气码 → 固定两字中文描述 / emoji
   BootReceiver.java            开机与升级后重新注册任务并刷新
 ```
 
@@ -48,7 +51,7 @@ $env:Path = "$env:JAVA_HOME\bin;" + $env:Path
 
 ## 安装与添加到桌面
 
-1. `adb install -r TimeWeather-1.4.apk`；小米可能弹「继续安装」确认。
+1. `adb install -r TimeWeather-1.5.apk`；小米可能弹「继续安装」确认。
 2. 可选：`adb shell pm grant com.quanye.timeweather android.permission.ACCESS_COARSE_LOCATION` 授权粗定位，不授权则按长沙取天气。
 3. 桌面长按空白 → 左下角「添加小部件」→ 全部应用 → 拉到底「安卓小部件」→「时间天气 4×1」。
 4. 首次点小部件会弹「启动应用」确认框，选「始终允许」后三块点击即直达对应 App。
@@ -67,4 +70,4 @@ $env:Path = "$env:JAVA_HOME\bin;" + $env:Path
 - 天气来自 Open-Meteo（免 Key、免登录），与小米天气的数据源不同，数值/文案可能差 1° 左右。
 - 点击目标写死了澎湃 OS 的小米组件名：`com.android.deskclock/.DeskClockTabActivity`、`com.android.calendar/.homepage.AllInOneActivity`、`com.miui.weather2/.ActivityWeatherMain`；找不到时用系统 Intent 兜底（天气无兜底）。仅适配小米桌面，其它品牌需按实际组件修改。
 - 定时刷新：`updatePeriodMillis=1800000` + JobScheduler 3001；系统省电策略可能延后触发，可在 App 说明页点「立即刷新天气」。
-- 系统会强制给桌面小部件内容区加内边距（实测 MIUI host 左右缩 52px、底部缩 58px），这部分改不了；本工程已把我们能控的 padding 全部归零并用负 margin 把日期上提进时间字号留白。
+- 系统会强制给桌面小部件内容区加内边距（实测 MIUI host 左右缩 52px、底部缩 58px），这部分改不了；本工程已把我们能控的 padding 全部归零。
