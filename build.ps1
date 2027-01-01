@@ -5,8 +5,8 @@ $sdk = 'C:\Android\sdk'
 $bt = Join-Path $sdk 'build-tools\37.0.0'
 $androidJar = Join-Path $sdk 'platforms\android-37.2\android.jar'
 $build = Join-Path $proj 'build'
-$versionName = '1.5'
-$versionCode = 7
+$versionName = '1.7'
+$versionCode = 10
 $outApk = Join-Path $proj ("TimeWeather-{0}.apk" -f $versionName)
 
 if (Test-Path -LiteralPath $build) { Remove-Item -LiteralPath $build -Recurse -Force }
